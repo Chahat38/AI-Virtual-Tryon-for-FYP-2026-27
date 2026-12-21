@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, Heart, Upload } from "lucide-react";
+import HandTryOn from "../components/HandTryOn";
 
 import beforeImage from "../assets/tryon-before.png";
 import afterImage from "../assets/tryon-after.png";
@@ -29,6 +30,8 @@ function TryOn() {
   const [selectedOutfit, setSelectedOutfit] = useState(1);
   const [likedItems, setLikedItems] = useState([]);
   const [uploadedPhoto, setUploadedPhoto] = useState("");
+  const [mode, setMode] = useState("outfit");
+  const [jewelleryLoaded, setJewelleryLoaded] = useState(false);
 
   const handlePhotoUpload = (event) => {
     const file = event.target.files?.[0];
@@ -66,7 +69,7 @@ function TryOn() {
   };
 
   return (
-    <main className="min-h-screen bg-[#fbfaf8] px-4 pb-10 pt-28 text-[#171717] sm:px-6 lg:px-10">
+    <main className="min-h-screen bg-[#f3ede3] px-4 pb-10 pt-28 text-[#17130e] sm:px-6 lg:px-10">
       <div className="mx-auto max-w-[1600px]">
         <header className="mb-7">
           <h1 className="font-serif text-3xl font-bold leading-tight sm:text-4xl">
@@ -75,21 +78,50 @@ function TryOn() {
           <p className="mt-1 text-sm text-[#5e5e5e] sm:text-base">
             See how the outfit looks on you before you buy.
           </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {[
+              { key: "outfit", label: "Outfit Try-On" },
+              { key: "jewellery", label: "Watch, Bangle & Ring" },
+            ].map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => {
+                  setMode(tab.key);
+                  if (tab.key === "jewellery") setJewelleryLoaded(true);
+                }}
+                className={`rounded-none px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] transition sm:text-sm ${
+                  mode === tab.key
+                    ? "bg-[#17130e] text-white"
+                    : "border border-[#ddd1bf] bg-[#fbf8f2] text-[#252525] hover:border-[#17130e]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </header>
 
-        <div className="grid grid-cols-1 items-stretch gap-5 xl:grid-cols-[minmax(0,1.55fr)_minmax(380px,1fr)]">
+        {jewelleryLoaded && (
+          <HandTryOn active={mode === "jewellery"} />
+        )}
+        <div
+          className={`grid grid-cols-1 items-stretch gap-5 xl:grid-cols-[minmax(0,1.55fr)_minmax(380px,1fr)] ${
+            mode === "outfit" ? "" : "hidden"
+          }`}
+        >
           {/* Before / After images */}
           <section className="relative grid min-h-[440px] grid-cols-2 gap-3 sm:gap-4 lg:min-h-[500px]">
-            <div className="relative min-w-0 overflow-hidden rounded-[24px] bg-[#e8e1d9]">
+            <div className="relative min-w-0 overflow-hidden rounded-none border border-[#17130e]/10 bg-[#e8e1d9]">
               <img
                 src={uploadedPhoto || beforeImage}
                 alt={uploadedPhoto ? "Your uploaded photo" : "Sample before virtual try-on"}
                 className="h-full min-h-[440px] w-full object-cover object-top lg:min-h-[500px]"
               />
-              <span className="absolute left-4 top-4 rounded-full bg-[#55595a] px-4 py-1.5 text-sm font-semibold text-white shadow-sm">
+              <span className="absolute left-4 top-4 rounded-none bg-[#17130e] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
                 Before
               </span>
-              <label className="absolute bottom-4 left-1/2 flex -translate-x-1/2 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg bg-white/95 px-4 py-2.5 text-xs font-bold text-[#064b36] shadow-md transition hover:bg-white sm:text-sm">
+              <label className="absolute bottom-4 left-1/2 flex -translate-x-1/2 cursor-pointer items-center gap-2 whitespace-nowrap rounded-none border border-[#17130e]/15 bg-[#fbf8f2] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#17130e] transition hover:border-[#17130e] sm:text-sm">
                 <Upload size={16} />
                 {uploadedPhoto ? "Change Photo" : "Upload Your Photo"}
                 <input
@@ -101,26 +133,26 @@ function TryOn() {
               </label>
             </div>
 
-            <div className="relative min-w-0 overflow-hidden rounded-[24px] bg-[#e8e1d9]">
+            <div className="relative min-w-0 overflow-hidden rounded-none border border-[#17130e]/10 bg-[#e8e1d9]">
               <img
                 src={afterImage}
                 alt="After virtual try-on, dark green formal suit"
                 className="h-full min-h-[440px] w-full object-cover object-top lg:min-h-[500px]"
               />
-              <span className="absolute right-4 top-4 rounded-full bg-[#07845e] px-4 py-1.5 text-sm font-semibold text-white shadow-sm">
+              <span className="absolute right-4 top-4 rounded-none bg-[#a8492b] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
                 After
               </span>
             </div>
 
-            <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#eeeeee] bg-white text-[#111] shadow-md">
+            <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-none border border-[#17130e]/15 bg-[#fbf8f2] text-[#111]">
               <ChevronLeft size={25} strokeWidth={3} />
               <ChevronRight size={25} strokeWidth={3} />
             </div>
           </section>
 
           {/* Outfit selection panel */}
-          <aside className="flex min-w-0 flex-col rounded-[26px] bg-white p-4 shadow-[0_5px_25px_rgba(0,0,0,0.045)] sm:p-5 lg:p-5">
-            <h2 className="mb-4 text-xl font-bold sm:text-2xl">
+          <aside className="flex min-w-0 flex-col rounded-none border border-[#17130e]/10 bg-[#fbf8f2] p-4 sm:p-5 lg:p-5">
+            <h2 className="mb-4 font-serif text-2xl sm:text-3xl">
               Select Outfit
             </h2>
 
@@ -136,10 +168,10 @@ function TryOn() {
                     );
                     if (first) setSelectedOutfit(first.id);
                   }}
-                  className={`rounded-xl px-2 py-2.5 text-xs font-semibold transition sm:text-sm ${
+                  className={`rounded-none px-2 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] transition sm:text-sm ${
                     activeCategory === category
-                      ? "bg-[#07845e] text-white shadow-sm"
-                      : "bg-[#f3f3f3] text-[#252525] hover:bg-[#e9eeeb]"
+                      ? "bg-[#a8492b] text-white"
+                      : "border border-[#ddd1bf] bg-[#fbf8f2] text-[#252525] hover:border-[#17130e]"
                   }`}
                 >
                   {category}
@@ -163,10 +195,10 @@ function TryOn() {
                         setSelectedOutfit(item.id);
                       }
                     }}
-                    className={`group relative flex aspect-[1.05] cursor-pointer items-center justify-center overflow-hidden rounded-2xl border-2 bg-[#f2f1ef] p-2 transition ${
+                    className={`group relative flex aspect-[1.05] cursor-pointer items-center justify-center overflow-hidden rounded-none border bg-[#ece4d7] p-2 transition ${
                       selected
-                        ? "border-[#e34c50]"
-                        : "border-transparent hover:border-[#cbd9d0]"
+                        ? "border-[#a8492b]"
+                        : "border-transparent hover:border-[#17130e]/60"
                     }`}
                   >
                     <img
@@ -181,11 +213,11 @@ function TryOn() {
                         event.stopPropagation();
                         toggleLike(item.id);
                       }}
-                      className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[#171717] shadow-sm"
+                      className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[#17130e] shadow-sm"
                     >
                       <Heart
                         size={16}
-                        className={liked ? "fill-red-500 text-red-500" : ""}
+                        className={liked ? "fill-[#a8492b] text-[#a8492b]" : ""}
                       />
                     </button>
                   </div>
@@ -195,7 +227,7 @@ function TryOn() {
               <button
                 type="button"
                 onClick={tryAnotherOutfit}
-                className="flex aspect-[1.05] items-center justify-center rounded-2xl bg-[#f2f1ef] text-4xl font-bold tracking-[0.2em] text-black transition hover:bg-[#e9e9e7]"
+                className="flex aspect-[1.05] items-center justify-center rounded-none border border-dashed border-[#17130e]/25 bg-transparent text-3xl font-bold tracking-[0.2em] text-[#17130e] transition hover:border-[#17130e]"
                 aria-label="Show another outfit"
               >
                 ...
@@ -204,7 +236,7 @@ function TryOn() {
 
             <button
               onClick={tryAnotherOutfit}
-              className="mt-5 flex min-h-[58px] w-full items-center justify-center gap-2 rounded-xl bg-[#00543d] px-4 py-3 text-base font-bold text-white transition hover:bg-[#087451] sm:text-lg"
+              className="mt-5 flex min-h-[58px] w-full items-center justify-center gap-2 rounded-none bg-[#17130e] px-4 py-3 text-sm font-bold uppercase tracking-[0.14em] text-white transition hover:bg-[#a8492b] sm:text-base"
             >
               Try Another Outfit
               <ArrowRight size={20} />

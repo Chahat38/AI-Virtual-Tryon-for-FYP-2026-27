@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronDown, SlidersHorizontal, Shirt, User, Footprints, Watch, Briefcase } from "lucide-react";
-import heroBg from "../assets/hero-bg.png";
+import heroBg from "../assets/hero-bg.jpg";
 import products from "../data/products";
 import ProductsCard from "../components/ProductsCard";  
 
@@ -102,12 +102,12 @@ function Shop() {
   const formatPrice = (price) => `Rs. ${price.toLocaleString("en-PK")}`;
 
   return (
-    <main className="min-h-screen bg-[#fbf6ef] text-[#10251b]">
+    <main className="min-h-screen bg-[#f3ede3] text-[#17130e]">
       <div className="mx-auto max-w-7xl px-4 pb-8 pt-28 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[165px_minmax(0,1fr)] xl:gap-6">
           <aside className="space-y-5">
             <div>
-              <h3 className="mb-3 text-base font-bold text-[#171717]">Categories</h3>
+              <h3 className="mb-3 font-serif text-lg text-[#17130e]">Categories</h3>
               <div className="space-y-1">
                 {categories.map((category) => {
                   const Icon = category.icon;
@@ -117,10 +117,10 @@ function Shop() {
                     <button
                       key={category.name}
                       onClick={() => setActiveCategory(value)}
-                      className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition ${
+                      className={`flex w-full items-center gap-2 rounded-none px-2 py-1.5 text-left text-sm transition ${
                         active
-                          ? "bg-[#dce9df] font-bold text-[#064b36]"
-                          : "text-gray-700 hover:bg-[#eee8df]"
+                          ? "bg-[#17130e] text-white"
+                          : "text-gray-700 hover:bg-[#ece4d7]"
                       }`}
                     >
                       <Icon size={16} />
@@ -132,13 +132,13 @@ function Shop() {
             </div>
 
             <div>
-              <h3 className="mb-3 text-base font-bold text-[#171717]">Price Range</h3>
+              <h3 className="mb-3 font-serif text-lg text-[#17130e]">Price Range</h3>
               <input
                 type="range"
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(Number(e.target.value))}
                 min="1000" max="20000" step="500"
-                className="w-full accent-[#064b36]"
+                className="w-full accent-[#17130e]"
               />
               <div className="mt-2 flex justify-between text-[11px] text-gray-500">
                 <span>Rs. 1,000</span>
@@ -147,7 +147,7 @@ function Shop() {
             </div>
 
             <div>
-              <h3 className="mb-3 text-base font-bold text-[#171717]">Brand</h3>
+              <h3 className="mb-3 font-serif text-lg text-[#17130e]">Brand</h3>
               <div className="space-y-2">
                 {brands.map((brand) => (
                   <label key={brand} className="flex cursor-pointer items-center gap-2 text-sm text-gray-700">
@@ -155,7 +155,7 @@ function Shop() {
                       type="checkbox"
                       checked={selectedBrands.includes(brand)}
                       onChange={() => toggleBrand(brand)}
-                      className="accent-[#064b36]"
+                      className="accent-[#17130e]"
                     />
                     {brand}
                   </label>
@@ -166,17 +166,17 @@ function Shop() {
 
           <section className="min-w-0">
             <div
-              className="relative flex min-h-[125px] items-center overflow-hidden rounded-xl bg-[#064b36] bg-cover bg-center px-5 py-5 sm:min-h-[145px] sm:px-8"
+              className="relative flex min-h-[125px] items-center overflow-hidden rounded-none border border-[#17130e] bg-[#17130e] bg-cover bg-center px-5 py-5 sm:min-h-[145px] sm:px-8"
               style={{
-                backgroundImage: `linear-gradient(90deg, rgba(3,48,34,.96), rgba(3,48,34,.25)), url(${heroBg})`,
+                backgroundImage: `linear-gradient(90deg, rgba(23,19,14,.94), rgba(23,19,14,.2)), url(${heroBg})`,
               }}
             >
               <div className="relative z-10 text-white">
-                <h1 className="font-serif text-2xl font-bold sm:text-3xl">New Collection 2026</h1>
-                <p className="mt-1 text-sm text-white/90">Modern Styles for Every Occasion</p>
+                <h1 className="font-serif text-2xl sm:text-3xl">New Collection 2026</h1>
+                <p className="mt-1 text-sm text-white/90">Winter 2026, in store now</p>
                 <button
                   onClick={() => setActiveCategory("New Arrivals")}
-                  className="mt-3 rounded-full bg-white px-5 py-2 text-xs font-bold text-[#064b36] transition hover:bg-[#e9eee9]"
+                  className="mt-3 rounded-none bg-[#fbf8f2] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#17130e] transition hover:bg-white"
                 >
                   Shop Now →
                 </button>
@@ -189,10 +189,10 @@ function Shop() {
                   <button
                     key={tab}
                     onClick={() => setActiveCategory(tab)}
-                    className={`rounded-md px-3 py-2 text-sm font-semibold transition ${
+                    className={`rounded-none px-3 py-2 text-sm font-semibold transition ${
                       activeCategory === tab
-                        ? "bg-[#064b36] text-white"
-                        : "bg-transparent text-gray-700 hover:bg-[#e9e2d8]"
+                        ? "bg-[#17130e] text-white"
+                        : "bg-transparent text-gray-700 hover:bg-[#ece4d7]"
                     }`}
                   >
                     {tab}
@@ -206,7 +206,7 @@ function Shop() {
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="appearance-none rounded-lg border border-[#e8dfd5] bg-[#fffdf9] py-2 pl-3 pr-8 text-sm outline-none focus:border-[#064b36]"
+                    className="appearance-none rounded-none border border-[#ddd1bf] bg-[#fbf8f2] py-2 pl-3 pr-8 text-sm outline-none focus:border-[#17130e]"
                   >
                     <option>Latest</option>
                     <option>Price: Low to High</option>
@@ -231,7 +231,7 @@ function Shop() {
               ))}
 
               {filteredProducts.length === 0 && (
-                <div className="col-span-full rounded-xl border border-[#eee6dc] bg-[#fffdf9] py-12 text-center text-sm text-gray-500">
+                <div className="col-span-full rounded-none border border-[#ddd1bf] bg-[#fbf8f2] py-12 text-center text-sm text-gray-500">
                   No products found.
                 </div>
               )}

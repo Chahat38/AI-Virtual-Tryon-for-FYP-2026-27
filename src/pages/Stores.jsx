@@ -31,7 +31,7 @@ const collections = [
   },
   {
     title: "Formal Wear",
-    subtitle: "Elevate your professional look.",
+    subtitle: "Easy pieces for the work week.",
     action: "Explore",
     image: formalImage,
     theme: "light",
@@ -58,7 +58,7 @@ export default function Stores() {
             Browse Our Fashion Store
           </h1>
           <p className="mt-4 max-w-[530px] text-[17px] leading-[1.55] text-[#454545] sm:text-[19px]">
-            Discover the latest collections, exclusive styles, and AI-powered recommendations — all in one place.
+            Discover the latest collections, exclusive styles, and style suggestions — all in one place.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
             <Link
@@ -121,7 +121,7 @@ export default function Stores() {
             <article
               key={item.title}
               className={`relative h-[178px] overflow-hidden rounded-[16px] ${
-                item.theme === "dark" ? "bg-[#073d2e]" : "bg-[#f1eae3]"
+                item.theme === "dark" ? "bg-[#17130e]" : "bg-[#f1eae3]"
               }`}
             >
               <img
@@ -132,7 +132,7 @@ export default function Stores() {
               <div
                 className={`absolute inset-0 ${
                   item.theme === "dark"
-                    ? "bg-gradient-to-r from-[#073d2e] via-[#073d2e]/90 to-transparent"
+                    ? "bg-gradient-to-r from-[#17130e] via-[#17130e]/90 to-transparent"
                     : "bg-gradient-to-r from-[#f1eae3] via-[#f1eae3]/95 to-transparent"
                 }`}
               />

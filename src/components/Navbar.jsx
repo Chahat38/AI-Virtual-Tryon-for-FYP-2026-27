@@ -36,7 +36,6 @@ function Navbar() {
   const navLinks = [
     "Home",
     "Shop",
-    "AI Stylist",
     "Try-On",
     "Stores",
     "About"
@@ -46,7 +45,6 @@ function Navbar() {
     const paths = {
       Home: "/",
       Shop: "/shop",
-      "AI Stylist": "/ai-stylist",
       "Try-On": "/try-on",
       Stores: "/stores",
       About: "/about"
@@ -59,9 +57,9 @@ function Navbar() {
     <nav
       className="fixed top-0 left-0 right-0 z-50
       flex items-center justify-between gap-3
-      bg-white/90 backdrop-blur-md
+      bg-[#f3ede3]/95 backdrop-blur-sm border-b border-[#17130e]/10
       px-4 sm:px-6 lg:px-8 py-3
-      rounded-none shadow-sm"
+      rounded-none"
     >
       {/* Logo */}
       <Link
@@ -90,7 +88,7 @@ function Navbar() {
 
       {/* Desktop Right Side */}
       <div className="hidden lg:flex items-center gap-3 xl:gap-4">
-        <div className="flex items-center gap-2 rounded-full bg-[#F5F5F7] px-3 py-2">
+        <div className="flex items-center gap-2 rounded-none border border-[#17130e]/15 bg-[#fbf8f2] px-3 py-2">
           <Search size={18} className="text-gray-500" />
           <input
             type="text"
@@ -122,7 +120,7 @@ function Navbar() {
         {/* Sign Up */}
         <Link
           to="/signup"
-          className="whitespace-nowrap rounded-full bg-emerald-800 px-5 py-2 text-white font-medium transition-all duration-300 hover:bg-emerald-900 hover:shadow-md"
+          className="whitespace-nowrap rounded-none bg-emerald-800 px-5 py-2 text-white font-medium transition-all duration-300 hover:bg-emerald-900"
         >
           Sign Up
         </Link>
@@ -130,7 +128,7 @@ function Navbar() {
 
       {/* Mobile / Tablet Right Side */}
       <div className="flex lg:hidden items-center gap-2 sm:gap-3 min-w-0">
-        <div className="flex flex-1 min-w-0 items-center gap-2 rounded-full bg-[#F5F5F7] px-2 sm:px-3 py-2">
+        <div className="flex flex-1 min-w-0 items-center gap-2 rounded-none border border-[#17130e]/15 bg-[#fbf8f2] px-2 sm:px-3 py-2">
           <Search size={17} className="shrink-0 text-gray-500" />
           <input
             type="text"
@@ -155,7 +153,7 @@ function Navbar() {
         {/* Sign Up */}
         <Link
           to="/signup"
-          className="shrink-0 rounded-full bg-emerald-800 px-3 sm:px-4 py-2 text-xs sm:text-sm text-white font-medium hover:bg-emerald-900 transition"
+          className="shrink-0 rounded-none bg-emerald-800 px-3 sm:px-4 py-2 text-xs sm:text-sm text-white font-medium hover:bg-emerald-900 transition"
         >
           Sign Up
         </Link>
@@ -172,7 +170,7 @@ function Navbar() {
 
       {/* Mobile Dropdown */}
       <div
-        className={`absolute left-0 top-full z-50 mt-2 w-full rounded-2xl border border-gray-100 bg-white p-5 shadow-xl lg:hidden transition-all duration-300 ease-out ${
+        className={`absolute left-0 top-full z-50 mt-2 w-full border-b border-[#17130e]/10 bg-[#f3ede3] p-5 lg:hidden transition-all duration-300 ease-out ${
           isMenuOpen
             ? "opacity-100 translate-y-0 visible"
             : "opacity-0 -translate-y-2 invisible pointer-events-none"

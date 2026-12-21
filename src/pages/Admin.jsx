@@ -97,7 +97,7 @@ function Admin() {
           <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-800">
             <ClipboardList size={27} />
           </div>
-          <h1 className="text-center font-serif text-3xl font-bold text-[#17231f]">Admin Panel</h1>
+          <h1 className="text-center font-serif text-3xl font-bold text-[#17130e]">Admin Panel</h1>
           <p className="mt-2 text-center text-sm text-gray-500">Enter the admin password to view orders.</p>
           <label className="mt-7 block text-sm font-semibold text-gray-700">
             Admin Password
@@ -111,7 +111,7 @@ function Admin() {
             />
           </label>
           {error && <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
-          <button type="submit" disabled={loading} className="mt-6 w-full rounded-xl bg-[#064e3b] px-5 py-3 text-sm font-semibold text-white hover:bg-[#043d2f] disabled:opacity-60">
+          <button type="submit" disabled={loading} className="mt-6 w-full rounded-xl bg-[#17130e] px-5 py-3 text-sm font-semibold text-white hover:bg-[#17130e] disabled:opacity-60">
             {loading ? "Checking..." : "Login"}
           </button>
           <Link to="/" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-emerald-800">
@@ -128,7 +128,7 @@ function Admin() {
         <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">Nexora Admin</p>
-            <h1 className="font-serif text-3xl font-bold text-[#17231f] sm:text-4xl">Order Submissions</h1>
+            <h1 className="font-serif text-3xl font-bold text-[#17130e] sm:text-4xl">Order Submissions</h1>
             <p className="mt-2 text-sm text-gray-500">Orders submitted at checkout are loaded here from the MySQL database.</p>
           </div>
           <div className="flex gap-3">
@@ -147,7 +147,7 @@ function Admin() {
           {statuses.map((status) => (
             <div key={status} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
               <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">{status}</p>
-              <p className="mt-2 text-3xl font-bold text-[#17231f]">{orders.filter((order) => order.status === status).length}</p>
+              <p className="mt-2 text-3xl font-bold text-[#17130e]">{orders.filter((order) => order.status === status).length}</p>
             </div>
           ))}
         </div>

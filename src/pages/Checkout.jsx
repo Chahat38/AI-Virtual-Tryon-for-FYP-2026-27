@@ -79,12 +79,12 @@ function Checkout() {
             <CheckCircle2 size={34} />
           </div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">Nexora order</p>
-          <h1 className="mt-2 font-serif text-3xl font-bold text-[#17231f]">Order placed!</h1>
+          <h1 className="mt-2 font-serif text-3xl font-bold text-[#17130e]">Order placed!</h1>
           <p className="mt-3 text-sm leading-6 text-gray-500">
             Thank you for shopping with Nexora. Your order details have been saved.
           </p>
           {placedOrderId && <p className="mt-2 text-sm font-semibold text-emerald-900">Order ID: {placedOrderId}</p>}
-          <button onClick={() => navigate("/shop")} className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-[#064e3b] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#043d2f]">
+          <button onClick={() => navigate("/shop")} className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-[#17130e] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#17130e]">
             Continue Shopping <ArrowRight size={16} />
           </button>
         </section>
@@ -99,9 +99,9 @@ function Checkout() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-800">
             <PackageCheck size={28} />
           </div>
-          <h1 className="font-serif text-2xl font-bold text-[#17231f]">Your cart is empty</h1>
+          <h1 className="font-serif text-2xl font-bold text-[#17130e]">Your cart is empty</h1>
           <p className="mt-2 text-sm text-gray-500">Add a product to your cart before proceeding to checkout.</p>
-          <Link to="/shop" className="mt-6 inline-flex rounded-xl bg-[#064e3b] px-5 py-3 text-sm font-semibold text-white hover:bg-[#043d2f]">
+          <Link to="/shop" className="mt-6 inline-flex rounded-xl bg-[#17130e] px-5 py-3 text-sm font-semibold text-white hover:bg-[#17130e]">
             Go to Shop
           </Link>
         </section>
@@ -119,7 +119,7 @@ function Checkout() {
             <ArrowLeft size={16} /> Back to Cart
           </Link>
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">Almost yours</p>
-          <h1 className="font-serif text-3xl font-bold text-[#17231f] sm:text-4xl">Checkout</h1>
+          <h1 className="font-serif text-3xl font-bold text-[#17130e] sm:text-4xl">Checkout</h1>
           <p className="mt-2 text-sm text-gray-500">Enter your details to complete your Nexora order.</p>
         </div>
 
@@ -217,7 +217,7 @@ function Checkout() {
               <span className="font-bold text-gray-900">Total</span>
               <span className="text-xl font-bold text-emerald-900">{money(total)}</span>
             </div>
-            <button type="submit" disabled={submitting} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#064e3b] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#043d2f] disabled:opacity-60">
+            <button type="submit" disabled={submitting} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#17130e] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#17130e] disabled:opacity-60">
               {submitting ? "Saving Order..." : "Place Order"} <ArrowRight size={17} />
             </button>
             <p className="mt-3 text-center text-[11px] leading-5 text-gray-400">By placing your order, you confirm that the information provided is correct.</p>

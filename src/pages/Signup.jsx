@@ -45,7 +45,7 @@ function Signup() {
     <main className="flex min-h-[calc(100vh-64px)] items-center justify-center bg-[#f7f8f6] px-4 pb-8 pt-24 sm:px-6">
       <section className="grid w-full max-w-5xl overflow-hidden rounded-[28px] border border-gray-200/80 bg-white shadow-[0_18px_55px_rgba(20,40,30,0.08)] md:grid-cols-[0.9fr_1.1fr]">
         {/* Left brand panel */}
-        <div className="relative hidden min-h-[590px] flex-col justify-between overflow-hidden bg-[#064e3b] p-10 text-white md:flex lg:p-12">
+        <div className="relative hidden min-h-[590px] flex-col justify-between overflow-hidden bg-[#17130e] p-10 text-white md:flex lg:p-12">
           <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -right-10 -top-10 h-52 w-52 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -bottom-36 -left-28 h-96 w-96 rounded-full border border-white/10" />
@@ -64,7 +64,7 @@ function Signup() {
               Discover a style that feels like you.
             </h1>
             <p className="mt-5 max-w-xs text-sm leading-7 text-emerald-50/80">
-              Create your account and bring your fashion inspiration, AI styling, and favorite looks together.
+              Create your account and bring your fashion inspiration, style ideas, and favorite looks together.
             </p>
             <div className="mt-8 flex items-center gap-3">
               <span className="h-1.5 w-8 rounded-full bg-emerald-200" />
@@ -81,7 +81,7 @@ function Signup() {
         {/* Form panel */}
         <div className="flex items-center px-6 py-8 sm:px-10 lg:px-14">
           <div className="mx-auto w-full max-w-md">
-            <Link to="/" className="text-xl font-bold tracking-tight text-[#064e3b] md:hidden">
+            <Link to="/" className="text-xl font-bold tracking-tight text-[#17130e] md:hidden">
               Nexora.
             </Link>
 
@@ -89,7 +89,7 @@ function Signup() {
               <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-800">
                 Get started today
               </p>
-              <h2 className="font-serif text-3xl font-bold text-[#17231f] sm:text-[34px]">
+              <h2 className="font-serif text-3xl font-bold text-[#17130e] sm:text-[34px]">
                 Create your account
               </h2>
               <p className="mt-2 text-sm text-gray-500">
@@ -177,7 +177,7 @@ function Signup() {
 
               <button
                 type="submit"
-                className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#064e3b] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#043d2f] hover:shadow-md"
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#17130e] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#17130e] hover:shadow-md"
               >
                 Create Account <ArrowRight size={17} />
               </button>

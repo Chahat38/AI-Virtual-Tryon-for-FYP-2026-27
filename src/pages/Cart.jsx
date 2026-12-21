@@ -73,7 +73,7 @@ function Cart() {
         <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">Your selection</p>
-            <h1 className="font-serif text-3xl font-bold text-[#17231f] sm:text-4xl">
+            <h1 className="font-serif text-3xl font-bold text-[#17130e] sm:text-4xl">
               Shopping Cart <span className="text-lg font-medium text-gray-500">({itemCount} items)</span>
             </h1>
             <p className="mt-2 text-sm text-gray-500">Review your pieces before completing your order.</p>
@@ -98,7 +98,7 @@ function Cart() {
                 <div className="mb-4 rounded-full bg-emerald-50 p-5 text-emerald-800"><ShoppingBag size={32} /></div>
                 <h3 className="text-lg font-bold text-gray-900">Your cart is empty</h3>
                 <p className="mt-2 max-w-sm text-sm text-gray-500">You haven't added any products yet. Explore the shop and add your favourite items.</p>
-                <Link to="/shop" className="mt-5 rounded-xl bg-[#064e3b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#043d2f]">Browse Products</Link>
+                <Link to="/shop" className="mt-5 rounded-xl bg-[#17130e] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#17130e]">Browse Products</Link>
               </div>
             ) : (
               <div className="divide-y divide-gray-100">
@@ -143,12 +143,12 @@ function Cart() {
                 <div className="flex justify-between text-gray-600"><span>Discount</span><span className="font-medium text-emerald-800">{discount ? `− ${money(discount)}` : "—"}</span></div>
               </div>
               <div className="flex items-center justify-between py-5"><span className="font-bold text-gray-900">Total</span><span className="text-xl font-bold text-emerald-900">{money(total)}</span></div>
-              <button disabled={cartItems.length === 0} onClick={() => navigate("/checkout")} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#064e3b] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#043d2f] disabled:cursor-not-allowed disabled:opacity-40">Proceed to Checkout <ArrowRight size={17} /></button>
+              <button disabled={cartItems.length === 0} onClick={() => navigate("/checkout")} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#17130e] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#17130e] disabled:cursor-not-allowed disabled:opacity-40">Proceed to Checkout <ArrowRight size={17} /></button>
               <div className="mt-6">
                 <label htmlFor="coupon" className="mb-2 flex items-center gap-2 text-sm font-semibold text-gray-800"><Tag size={15} className="text-emerald-800" /> Apply Coupon</label>
                 <div className="flex gap-2">
                   <input id="coupon" value={coupon} onChange={(event) => setCoupon(event.target.value)} type="text" placeholder="Enter coupon code" className="min-w-0 flex-1 rounded-lg border border-gray-200 px-3 py-2.5 text-xs outline-none transition placeholder:text-gray-400 focus:border-emerald-700" />
-                  <button onClick={applyCoupon} disabled={cartItems.length === 0} className="rounded-lg bg-[#064e3b] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#043d2f] disabled:opacity-40">Apply</button>
+                  <button onClick={applyCoupon} disabled={cartItems.length === 0} className="rounded-lg bg-[#17130e] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#17130e] disabled:opacity-40">Apply</button>
                 </div>
                 {couponMessage && <p className={`mt-2 text-xs ${discountRate ? "text-emerald-700" : "text-rose-600"}`}>{couponMessage}</p>}
                 <p className="mt-2 text-[11px] text-gray-400">Demo coupon: NEXORA10</p>

@@ -1,12 +1,11 @@
 import {
   ArrowRight,
-  Sparkles,
   Target,
   Eye,
   Shirt,
   Camera,
   Heart,
-  BrainCircuit,
+  Lightbulb,
   ShoppingBag,
   CheckCircle2,
 } from "lucide-react";
@@ -16,8 +15,8 @@ import aboutHeroImage from "../assets/about-hero.png";
 function About() {
   const features = [
     {
-      icon: BrainCircuit,
-      title: "AI-Powered Recommendations",
+      icon: Lightbulb,
+      title: "Outfit ideas",
       description:
         "Find outfits for your style, occasion, and budget.",
     },
@@ -29,7 +28,7 @@ function About() {
     },
     {
       icon: Shirt,
-      title: "Personalized Styling",
+      title: "Personal Styling",
       description:
         "Discover looks that match your taste.",
     },
@@ -42,25 +41,27 @@ function About() {
   ];
 
   return (
-    <main className="bg-white text-gray-900">
+    <main className="bg-[#f3ede3] text-[#17130e]">
       {/* Hero */}
-      <section className="mx-4 mt-24 overflow-hidden rounded-[28px] bg-[#F3EEE8] sm:mx-6 lg:mx-8">
+      <section className="mx-4 mt-24 overflow-hidden rounded-none border border-[#17130e]/10 bg-[#ece4d7] sm:mx-6 lg:mx-8">
         <div className="grid min-h-[390px] items-center lg:grid-cols-2">
           <div className="px-7 py-12 sm:px-12 lg:px-14 lg:py-16">
-            <span className="inline-flex rounded-full bg-white/80 px-4 py-2 text-xs font-semibold tracking-[0.16em] text-emerald-900">
-              GET TO KNOW NEXORA
+            <span className="inline-flex items-center gap-2 border border-[#17130e]/20 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-900">
+              <span className="h-1.5 w-1.5 bg-[#a8492b]" />
+              Get to know Nexora
             </span>
-            <h1 className="mt-5 max-w-xl font-serif text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl">
-              Fashion Meets <span className="text-emerald-900">Intelligence.</span>
+            <h1 className="mt-5 max-w-xl font-serif text-5xl leading-[0.96] sm:text-6xl">
+              Clothes that <span className="italic text-emerald-900">feel like you.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-gray-600 sm:text-lg">
-              Discover outfits, explore new trends, and find styles that match you with the help of AI.
+            <p className="mt-5 max-w-xl text-base leading-7 text-gray-700 sm:text-lg">
+              A small shop of shirts, knitwear, denim and shoes. Browse the
+              racks, get outfit ideas, and try a piece on before you buy.
             </p>
             <Link
               to="/shop"
-              className="mt-8 inline-flex items-center gap-3 rounded-xl bg-emerald-900 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-emerald-950"
+              className="mt-8 inline-flex items-center gap-3 rounded-none bg-emerald-900 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-emerald-950"
             >
-              Explore Fashion <ArrowRight size={18} />
+              Shop the collection <ArrowRight size={18} />
             </Link>
           </div>
 
@@ -70,11 +71,8 @@ function About() {
               alt="Nexora fashion models wearing modern coordinated outfits"
               className="absolute inset-0 h-full w-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#F3EEE8]/20 via-transparent to-transparent" />
-            <div className="absolute bottom-5 right-5 rounded-xl border border-white/60 bg-white/85 px-4 py-3 shadow-lg backdrop-blur">
-              <div className="flex items-center gap-2 text-sm font-semibold text-emerald-950">
-                <Sparkles size={17} /> Your Style, Smarter
-              </div>
+            <div className="absolute bottom-5 right-5 border border-[#17130e]/20 bg-[#fbf8f2] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#17130e]">
+              Try on before you buy
             </div>
           </div>
         </div>
@@ -82,31 +80,35 @@ function About() {
 
       {/* Intro */}
       <section className="mx-auto max-w-5xl px-5 py-16 text-center sm:py-20">
-        <p className="text-xs font-bold tracking-[0.2em] text-emerald-800">WHO WE ARE</p>
-        <h2 className="mt-3 font-serif text-3xl font-bold sm:text-4xl">About Nexora</h2>
-        <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-gray-600">
-          Nexora makes fashion discovery simple with personalized outfit suggestions and virtual try-on tools.
+        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#a8492b]">Who we are</p>
+        <h2 className="mt-3 font-serif text-3xl sm:text-4xl">About Nexora</h2>
+        <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-gray-700">
+          Nexora is an online clothing store with a simple idea: fewer, better
+          pieces, and a hand in putting them together. You can see outfit
+          ideas and try pieces on before you order.
         </p>
       </section>
 
       {/* Mission and Vision */}
       <section className="mx-4 grid gap-5 sm:mx-6 md:grid-cols-2 lg:mx-8">
-        <div className="rounded-3xl border border-[#EAE5DF] bg-[#F8F6F3] p-7 sm:p-9">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-900 text-white">
-            <Target size={23} />
+        <div className="border border-[#17130e]/10 bg-[#fbf8f2] p-7 sm:p-9">
+          <div className="flex h-12 w-12 items-center justify-center rounded-none bg-emerald-900 text-white">
+            <Target size={22} />
           </div>
-          <h3 className="mt-5 font-serif text-2xl font-bold">Our Mission</h3>
-          <p className="mt-3 leading-7 text-gray-600">
-            To make choosing outfits easier with smart recommendations and virtual try-on.
+          <h3 className="mt-5 font-serif text-2xl">Our Mission</h3>
+          <p className="mt-3 leading-7 text-gray-700">
+            To keep getting dressed simple. Clear photos, honest prices, and an
+            easy way to see a piece on you before you spend.
           </p>
         </div>
-        <div className="rounded-3xl border border-[#EAE5DF] bg-[#F8F6F3] p-7 sm:p-9">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-900 text-white">
-            <Eye size={23} />
+        <div className="border border-[#17130e]/10 bg-[#fbf8f2] p-7 sm:p-9">
+          <div className="flex h-12 w-12 items-center justify-center rounded-none bg-emerald-900 text-white">
+            <Eye size={22} />
           </div>
-          <h3 className="mt-5 font-serif text-2xl font-bold">Our Vision</h3>
-          <p className="mt-3 leading-7 text-gray-600">
-            To create a more personal fashion experience where everyone can express their style.
+          <h3 className="mt-5 font-serif text-2xl">Our Vision</h3>
+          <p className="mt-3 leading-7 text-gray-700">
+            A shop that gives advice like a good friend would, and not like a
+            catalogue that shouts at you.
           </p>
         </div>
       </section>
@@ -115,10 +117,10 @@ function About() {
       <section className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
-            <p className="text-xs font-bold tracking-[0.2em] text-emerald-800">THE NEXORA EXPERIENCE</p>
-            <h2 className="mt-3 font-serif text-3xl font-bold sm:text-4xl">What Makes Us Different</h2>
-            <p className="mx-auto mt-4 max-w-2xl leading-7 text-gray-600">
-              Everything you need to discover your next look.
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#a8492b]">Why Nexora</p>
+            <h2 className="mt-3 font-serif text-3xl sm:text-4xl">What Makes Us Different</h2>
+            <p className="mx-auto mt-4 max-w-2xl leading-7 text-gray-700">
+              A few things we do well. Nothing loud.
             </p>
           </div>
 
@@ -128,13 +130,13 @@ function About() {
               return (
                 <article
                   key={feature.title}
-                  className="rounded-2xl border border-gray-100 bg-white p-6 shadow-[0_5px_24px_rgba(0,0,0,0.045)] transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                  className="border border-[#17130e]/10 bg-[#fbf8f2] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#17130e]/40"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EAF1ED] text-emerald-900">
-                    <Icon size={23} />
+                  <div className="flex h-11 w-11 items-center justify-center rounded-none bg-[#ece4d7] text-emerald-900">
+                    <Icon size={21} />
                   </div>
-                  <h3 className="mt-5 text-lg font-bold">{feature.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-gray-600">{feature.description}</p>
+                  <h3 className="mt-5 font-serif text-xl">{feature.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-gray-700">{feature.description}</p>
                 </article>
               );
             })}
@@ -145,41 +147,42 @@ function About() {
       {/* How it works */}
       <section className="mx-4 mb-16 sm:mx-6 lg:mx-8">
         <div className="text-center">
-          <p className="text-xs font-bold tracking-[0.2em] text-emerald-800">SIMPLE AND PERSONAL</p>
-          <h2 className="mt-3 font-serif text-3xl font-bold sm:text-4xl">How Nexora Works</h2>
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#a8492b]">Simple and personal</p>
+          <h2 className="mt-3 font-serif text-3xl sm:text-4xl">How Nexora Works</h2>
         </div>
         <div className="mx-auto mt-8 grid max-w-6xl gap-4 sm:grid-cols-3">
           {[
-            { number: "01", title: "Share Your Preferences", description: "Choose your occasion, budget, and favourite style." },
-            { number: "02", title: "Get AI Suggestions", description: "Explore outfit ideas selected around your preferences." },
-            { number: "03", title: "Try and Discover", description: "Preview a look and explore items for your wardrobe." },
+            { number: "01", title: "Tell us the occasion", description: "Pick the event, your budget, and the styles you like." },
+            { number: "02", title: "See outfit ideas", description: "Get a short list of pieces that go together and fit your budget." },
+            { number: "03", title: "Try it on, then order", description: "Preview the look on your own photo and add what you like to the cart." },
           ].map((step) => (
-            <article key={step.number} className="rounded-2xl border border-[#EAE5DF] bg-[#F8F6F3] p-6">
-              <p className="font-serif text-3xl font-bold text-emerald-800">{step.number}</p>
-              <h3 className="mt-4 text-lg font-bold">{step.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-gray-600">{step.description}</p>
+            <article key={step.number} className="border border-[#17130e]/10 bg-[#fbf8f2] p-6">
+              <p className="font-serif text-3xl italic text-[#a8492b]">{step.number}</p>
+              <h3 className="mt-4 font-serif text-xl">{step.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-gray-700">{step.description}</p>
             </article>
           ))}
         </div>
       </section>
 
-      {/* Technology band */}
-      <section className="mx-4 mb-16 overflow-hidden rounded-3xl bg-[#103F33] px-7 py-10 text-white sm:mx-6 sm:px-12 sm:py-12 lg:mx-8">
+      {/* Promise band */}
+      <section className="mx-4 mb-16 overflow-hidden rounded-none bg-[#17130e] px-7 py-10 text-white sm:mx-6 sm:px-12 sm:py-12 lg:mx-8">
         <div className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
           <div>
-            <p className="text-xs font-bold tracking-[0.2em] text-emerald-200">OUR TECHNOLOGY</p>
-            <h2 className="mt-3 max-w-2xl font-serif text-3xl font-bold sm:text-4xl">
-              A smarter way to explore your style.
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#d8c7b0]">Our promise</p>
+            <h2 className="mt-3 max-w-2xl font-serif text-3xl sm:text-4xl">
+              Less guessing, <span className="italic">more wearing.</span>
             </h2>
-            <p className="mt-4 max-w-2xl leading-7 text-emerald-50/80">
-              AI recommendations and virtual try-on bring a smarter shopping experience together.
+            <p className="mt-4 max-w-2xl leading-7 text-white/70">
+              Outfit ideas and virtual try-on work together, so you spend less
+              time wondering and more time wearing what you bought.
             </p>
           </div>
-          <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-5">
-            <CheckCircle2 size={24} className="shrink-0 text-emerald-200" />
+          <div className="flex items-center gap-3 border border-white/15 p-5">
+            <CheckCircle2 size={22} className="shrink-0 text-[#d8c7b0]" />
             <div>
-              <p className="font-semibold">AI-Powered Fashion</p>
-              <p className="mt-1 text-sm text-emerald-100/75">Personalized discovery</p>
+              <p className="font-semibold">Fashion first</p>
+              <p className="mt-1 text-sm text-white/60">Take your time</p>
             </div>
           </div>
         </div>
@@ -187,14 +190,14 @@ function About() {
 
       {/* Closing */}
       <section className="pb-16 text-center">
-        <Heart className="mx-auto text-emerald-800" size={25} />
-        <h2 className="mt-3 font-serif text-2xl font-bold sm:text-3xl">Find Your Style with Nexora</h2>
-        <p className="mt-3 text-gray-600">Discover fashion that feels like you.</p>
+        <Heart className="mx-auto text-[#a8492b]" size={24} />
+        <h2 className="mt-3 font-serif text-2xl sm:text-3xl">Find Your Style with Nexora</h2>
+        <p className="mt-3 text-gray-700">New pieces every month. Delivery all over Pakistan.</p>
         <Link
-          to="/ai-stylist"
-          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-emerald-900 px-6 py-3 font-semibold text-white transition hover:bg-emerald-950"
+          to="/try-on"
+          className="mt-6 inline-flex items-center gap-2 rounded-none bg-emerald-900 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-emerald-950"
         >
-          Try AI Stylist <ArrowRight size={18} />
+          Open virtual try-on <ArrowRight size={17} />
         </Link>
       </section>
     </main>

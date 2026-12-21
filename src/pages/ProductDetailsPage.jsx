@@ -67,7 +67,7 @@ function ProductDetailsPage() {
 
   if (!product) {
     return (
-      <main className="min-h-screen bg-[#FAF7F2] px-5 pt-32 pb-16">
+      <main className="min-h-screen bg-[#f3ede3] px-5 pt-32 pb-16">
         <div className="mx-auto max-w-4xl rounded-2xl bg-white p-10 text-center shadow-sm">
           <h1 className="text-2xl font-bold text-gray-900">
             Product not found
@@ -96,7 +96,7 @@ function ProductDetailsPage() {
       : null;
 
   return (
-    <main className="min-h-screen bg-[#FAF7F2] px-4 pb-16 pt-28 sm:px-6 lg:px-12">
+    <main className="min-h-screen bg-[#f3ede3] px-4 pb-16 pt-28 sm:px-6 lg:px-12">
       <div className="mx-auto max-w-7xl">
         <button
           onClick={() => navigate(-1)}
@@ -122,7 +122,6 @@ function ProductDetailsPage() {
 
             <h1
               className="mt-3 text-3xl font-bold leading-tight text-gray-900 sm:text-4xl"
-              style={{ fontFamily: "'Playfair Display', serif" }}
             >
               {product.name}
             </h1>
@@ -272,7 +271,6 @@ function ProductDetailsPage() {
               </p>
               <h2
                 className="mt-2 text-3xl font-bold text-gray-900"
-                style={{ fontFamily: "'Playfair Display', serif" }}
               >
                 Related Products
               </h2>

@@ -24,3 +24,7 @@ server/mysql-data/
 *.njsproj
 *.sln
 *.sw?
+
+# Local / tooling
+.cloud-attachments/
+.freebuff/

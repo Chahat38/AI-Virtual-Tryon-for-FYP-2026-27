@@ -1,0 +1,114 @@
+/* Scoped styles for the Hand / Watch / Bangle / Ring try-on module.
+   Every rule sits under .hand-tryon-root so it never touches the Nexora theme. */
+.hand-tryon-root{
+  --bg:#080a0d;--bg2:#0b0e13;--panel:#12161d;--panel2:#171c24;
+  --line:#262d38;--text:#f3f5f8;--muted:#8d98aa;--accent:#d8b070;--mint:#7fe3d0;
+  --radius:22px;
+  position:relative;color:var(--text);line-height:1.5;overflow-x:hidden;
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:linear-gradient(180deg,#0b0e13,#080a0d);
+  -webkit-font-smoothing:antialiased;
+}
+.hand-tryon-root *,.hand-tryon-root *::before,.hand-tryon-root *::after{box-sizing:border-box;margin:0;padding:0}
+.hand-tryon-root button{font:inherit}
+.hand-tryon-root .wrap{position:relative;z-index:1;width:min(1280px,100%);margin:auto;padding:0 clamp(16px,4vw,48px)}
+.hand-tryon-root .btn{border:0;cursor:pointer;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:14px 24px;border-radius:999px;background:var(--accent);color:#16120b;transition:transform .18s,background .18s,color .18s}
+.hand-tryon-root .btn:hover{transform:translateY(-2px);background:#efc987}
+.hand-tryon-root .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.hand-tryon-root .btn.ghost:hover{background:#ffffff0d;border-color:var(--muted)}
+.hand-tryon-root .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+.hand-tryon-root .studio{padding:clamp(28px,4vw,54px) 0;border-bottom:1px solid var(--line);scroll-margin-top:90px}
+.hand-tryon-root .studio .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.9fr);gap:26px;align-items:start}
+.hand-tryon-root .stagewrap{min-width:0}
+.hand-tryon-root .viewport{position:relative}
+.hand-tryon-root #stage{
+  position:relative;width:100%;aspect-ratio:4/3;background:#05070a;border-radius:var(--radius);
+  overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px #0009;
+  display:grid;place-items:center;isolation:isolate;
+}
+.hand-tryon-root #stage video,.hand-tryon-root #stage img,.hand-tryon-root #stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.hand-tryon-root #stage.mirror{transform:scaleX(-1)}
+.hand-tryon-root #stage img,.hand-tryon-root #stage video{display:none}
+.hand-tryon-root .corner{position:absolute;z-index:3;font-size:9px;font-weight:700;letter-spacing:.2em;color:#ffffff9e;background:#05070a99;border:1px solid #ffffff1f;padding:7px 11px;border-radius:8px;pointer-events:none}
+.hand-tryon-root .corner.tl{top:14px;left:14px}.hand-tryon-root .corner.tr{top:14px;right:14px;color:var(--mint)}
+.hand-tryon-root #hint{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,84%);text-align:center;color:#ffffffa8;font-size:14px;line-height:1.8}
+.hand-tryon-root #msg{position:absolute;z-index:4;left:50%;bottom:16px;transform:translateX(-50%);max-width:88%;background:#05070ae6;border:1px solid #ffffff24;padding:8px 16px;border-radius:999px;font-size:12px;color:#e8edf5;text-align:center}
+.hand-tryon-root .controls{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.hand-tryon-root .controls .btn{flex:1;min-width:130px}
+.hand-tryon-root #boot{position:absolute;inset:0;z-index:6;background:radial-gradient(circle at 50% 38%,#161d27,#05070a 72%);display:flex;flex-direction:column;gap:15px;align-items:center;justify-content:center;text-align:center;padding:24px}
+.hand-tryon-root #boot .ring{width:58px;height:58px;border:2px solid #ffffff1c;border-top-color:var(--accent);border-radius:50%;animation:hto-spin 1s linear infinite}
+@keyframes hto-spin{to{transform:rotate(360deg)}}
+.hand-tryon-root #boot .bar{width:min(320px,80%);height:4px;background:#ffffff1a;border-radius:4px;overflow:hidden}
+.hand-tryon-root #boot .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--mint));transition:width .2s}
+.hand-tryon-root #boot small{color:var(--muted);font-size:11px;line-height:1.6;max-width:330px}
+.hand-tryon-root #bootT{font-size:13px;letter-spacing:.04em}
+.hand-tryon-root #boot .btn{margin-top:4px;padding:10px 20px}
+
+.hand-tryon-root .side{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.5vw,28px);min-width:0}
+.hand-tryon-root .side h2{font-size:25px;letter-spacing:-.03em}
+.hand-tryon-root .side p{color:var(--muted);font-size:13px;line-height:1.75;margin-top:9px}
+.hand-tryon-root .tip{margin-top:16px;padding:13px 15px;border-left:2px solid var(--accent);background:#ffffff08;border-radius:0 12px 12px 0}
+.hand-tryon-root .tip b{color:var(--accent)}
+.hand-tryon-root #worn{margin-top:20px;display:flex;flex-direction:column;gap:9px}
+.hand-tryon-root .chip{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:13px}
+.hand-tryon-root .chip span small{color:var(--muted)}
+.hand-tryon-root .chip>button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:17px;line-height:1}
+.hand-tryon-root .chip>button:hover{color:var(--text)}
+.hand-tryon-root .adj{width:100%;display:grid;gap:6px;margin-top:6px}
+.hand-tryon-root .adj label{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:11px}
+.hand-tryon-root .adj label>span{min-width:96px}
+.hand-tryon-root .adj input{flex:1;min-width:0;accent-color:var(--accent)}
+.hand-tryon-root .adj .btn.ghost{padding:7px 12px;font-size:10px;flex:0 1 auto;min-width:0}
+.hand-tryon-root .rot{display:flex;align-items:center;gap:6px;width:100%;padding:5px 8px;border:1px solid var(--line);border-radius:10px;background:#ffffff06}
+.hand-tryon-root .rot label{flex:1;min-width:0;gap:8px}
+.hand-tryon-root .rot label>span{min-width:70px;color:var(--accent)}
+.hand-tryon-root .rot .btn.ghost{padding:4px 9px;font-size:13px;line-height:1.2;flex-shrink:0}
+.hand-tryon-root .adj details summary{cursor:pointer;color:var(--muted);font-size:11px;margin:5px 0;list-style:none}
+.hand-tryon-root .adj details summary::-webkit-details-marker{display:none}
+.hand-tryon-root .adj details summary::before{content:"+ ";color:var(--accent)}
+
+.hand-tryon-root .shop{padding:clamp(30px,4vw,60px) 0}
+.hand-tryon-root .shop .title{font-size:clamp(24px,3.4vw,36px);letter-spacing:-.04em;text-transform:uppercase;font-weight:800}
+.hand-tryon-root .shop .sub{color:var(--muted);font-size:13px;margin-top:8px}
+.hand-tryon-root .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 26px}
+.hand-tryon-root .tab{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;transition:.2s}
+.hand-tryon-root .tab:hover{color:var(--text);border-color:var(--muted)}
+.hand-tryon-root .tab.on{background:var(--text);color:#0b0e13;border-color:var(--text)}
+.hand-tryon-root .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
+.hand-tryon-root .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s}
+.hand-tryon-root .card:hover{transform:translateY(-4px);border-color:#3d4756;box-shadow:0 18px 40px #0007}
+.hand-tryon-root .card.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 18px 40px #0008}
+.hand-tryon-root .card .ph{aspect-ratio:6/5;background:radial-gradient(circle at 50% 40%,#222a35,#10141a 70%);display:grid;place-items:center}
+.hand-tryon-root .card .ph img{width:100%;height:100%;object-fit:cover}
+.hand-tryon-root .card .bd{padding:16px 17px 18px}
+.hand-tryon-root .card small{color:var(--mint);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.hand-tryon-root .card h3{font-size:19px;letter-spacing:-.02em;margin:5px 0 2px}
+.hand-tryon-root .card .pr{color:var(--accent);font-size:16px;font-weight:700;margin-bottom:14px}
+.hand-tryon-root .card .row{display:flex;gap:8px}
+.hand-tryon-root .card .row .btn{flex:1;padding:11px 8px;font-size:10px}
+
+.hand-tryon-root #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,140px);z-index:50;background:var(--text);color:#0b0e13;padding:12px 22px;border-radius:999px;font-size:12px;font-weight:700;transition:transform .3s;pointer-events:none}
+.hand-tryon-root #toast.s{transform:translate(-50%,0)}
+
+@media(max-width:980px){
+  .hand-tryon-root .studio .wrap{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .hand-tryon-root #stage{border-radius:16px}
+  .hand-tryon-root .controls{position:sticky;bottom:10px;z-index:7;padding:9px;background:#0d1015e8;border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(12px)}
+  .hand-tryon-root .controls .btn{min-width:0;font-size:10px;padding:12px 8px}
+  .hand-tryon-root .controls .btn:first-child{flex-basis:100%}
+  .hand-tryon-root #msg{font-size:10px;white-space:normal;bottom:10px;padding:6px 12px}
+  .hand-tryon-root #hint{font-size:12px}
+  .hand-tryon-root .corner{font-size:8px;padding:5px 8px}
+  .hand-tryon-root .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .hand-tryon-root .card .bd{padding:12px}
+  .hand-tryon-root .card h3{font-size:15px}.hand-tryon-root .card .pr{font-size:13px}
+  .hand-tryon-root .card .row{flex-direction:column}
+  .hand-tryon-root .card .row .btn{padding:10px 6px}
+  .hand-tryon-root .tabs{gap:6px}.hand-tryon-root .tab{padding:8px 12px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hand-tryon-root *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
