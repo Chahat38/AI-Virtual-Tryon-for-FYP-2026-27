@@ -125,7 +125,7 @@ app.post("/api/orders", async (req, res) => {
   } catch (error) {
     await connection.rollback();
     console.error("Failed to save order:", error);
-    res.status(500).json({ message: "Order save nahi ho paaya. Dobara try karein." });
+    res.status(500).json({ message: "The order could not be saved. Please try again." });
   } finally {
     connection.release();
   }
@@ -161,7 +161,7 @@ app.get("/api/admin/orders", requireAdmin, async (_req, res) => {
     });
   } catch (error) {
     console.error("Failed to load orders:", error);
-    res.status(500).json({ message: "Orders load nahi ho paaye." });
+    res.status(500).json({ message: "The orders could not be loaded." });
   }
 });
 
@@ -182,7 +182,7 @@ app.patch("/api/admin/orders/:id/status", requireAdmin, async (req, res) => {
     res.json({ ok: true, status });
   } catch (error) {
     console.error("Failed to update order:", error);
-    res.status(500).json({ message: "Status update nahi ho paaya." });
+    res.status(500).json({ message: "The order status could not be updated." });
   }
 });
 
@@ -195,7 +195,7 @@ app.delete("/api/admin/orders/:id", requireAdmin, async (req, res) => {
     res.json({ ok: true });
   } catch (error) {
     console.error("Failed to delete order:", error);
-    res.status(500).json({ message: "Order delete nahi ho paaya." });
+    res.status(500).json({ message: "The order could not be deleted." });
   }
 });
 

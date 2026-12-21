@@ -81,7 +81,7 @@ function Admin() {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Is order ko delete karna hai?")) return;
+    if (!window.confirm("Are you sure you want to delete this order?")) return;
     try {
       await deleteOrder(id);
       await loadOrders();
@@ -98,7 +98,7 @@ function Admin() {
             <ClipboardList size={27} />
           </div>
           <h1 className="text-center font-serif text-3xl font-bold text-[#17231f]">Admin Panel</h1>
-          <p className="mt-2 text-center text-sm text-gray-500">Orders dekhne ke liye admin password daalein.</p>
+          <p className="mt-2 text-center text-sm text-gray-500">Enter the admin password to view orders.</p>
           <label className="mt-7 block text-sm font-semibold text-gray-700">
             Admin Password
             <input
@@ -129,7 +129,7 @@ function Admin() {
           <div>
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">Nexora Admin</p>
             <h1 className="font-serif text-3xl font-bold text-[#17231f] sm:text-4xl">Order Submissions</h1>
-            <p className="mt-2 text-sm text-gray-500">Checkout se aaye orders yahan MySQL database se load hote hain.</p>
+            <p className="mt-2 text-sm text-gray-500">Orders submitted at checkout are loaded here from the MySQL database.</p>
           </div>
           <div className="flex gap-3">
             <button onClick={loadOrders} className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 hover:border-emerald-700 hover:text-emerald-800">
@@ -158,11 +158,11 @@ function Admin() {
           </div>
 
           {loading && orders.length === 0 ? (
-            <p className="px-6 py-12 text-center text-sm text-gray-500">Orders load ho rahe hain...</p>
+            <p className="px-6 py-12 text-center text-sm text-gray-500">Loading orders...</p>
           ) : orders.length === 0 ? (
             <div className="px-6 py-14 text-center">
               <Package size={34} className="mx-auto text-gray-300" />
-              <p className="mt-3 text-sm text-gray-500">Abhi koi order submit nahi hua.</p>
+              <p className="mt-3 text-sm text-gray-500">No orders have been submitted yet.</p>
             </div>
           ) : (
             <div className="divide-y divide-gray-100">

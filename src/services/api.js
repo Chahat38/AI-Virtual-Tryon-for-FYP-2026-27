@@ -13,12 +13,12 @@ export async function apiRequest(path, options = {}) {
   try {
     response = await fetch(`/api${path}`, { ...options, headers });
   } catch {
-    throw new Error("Backend se connection nahi ho paaya. Server chal raha hai?");
+    throw new Error("Could not connect to the backend. Is the server running?");
   }
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(data.message || "Request failed. Dobara try karein.");
+    throw new Error(data.message || "The request failed. Please try again.");
   }
   return data;
 }
