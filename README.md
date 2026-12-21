@@ -1,21 +1,24 @@
-# AI Virtual Try-On for FYP 2026-27 — Nexora
+# Nexora — Fashion, Styled for You (FYP 2026-27)
 
-Nexora is a React + Vite fashion storefront with AI styling, virtual try-on, a MySQL-backed checkout, and a protected admin panel for order submissions.
+Nexora is a React + Vite fashion storefront with an editorial, human-feeling design, a browser-based hand try-on module, a MySQL-backed checkout, and a protected admin panel for order submissions.
 
 ## Features
 
-- Responsive storefront: home, shop, product details, stores, about, AI stylist, and virtual try-on pages
+- Responsive storefront with an editorial print-inspired visual style
+- Pages: home, shop, product details, stores, about, cart, checkout, and virtual try-on
 - Product catalog with local assets and category browsing
 - Shopping cart with quantity controls, coupon demo, and checkout flow
 - Checkout submissions saved to MySQL through a REST API
 - Admin panel at `/admin` to view orders, change status, and delete orders
 - Admin status counters: Pending, Processing, Completed, Cancelled
+- Browser-based hand try-on with local model and vendor assets in `public/hand-tryon/`
 
 ## Tech stack
 
 - React 19, React Router 7, Vite 8, Tailwind CSS 4
 - Express 5, MySQL 8 (`mysql2`)
 - Lucide icons
+- Three.js and MediaPipe assets for the hand try-on module
 
 ## Local setup
 
@@ -109,6 +112,8 @@ npm run build
 
 ## Notes
 
+- The public UI uses a warm paper palette, serif display type, tighter corners, and understated product-focused copy instead of a template-style look.
+- `/ai-stylist` now redirects to the home page; outfit ideas are presented as part of the main storefront.
 - Login and signup are UI demos; no customer account system is connected yet.
 - Online payment is a demo option; no payment gateway is integrated.
-- AI recommendations and virtual try-on currently use sample assets and local UI state.
+- The hand try-on module uses local browser assets; camera access depends on browser permissions.
